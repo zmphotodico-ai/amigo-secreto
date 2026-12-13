@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Um presente, uma surpresa e muito carinho. Abra seu convite de amigo secreto.">
+<meta property="og:title" content="🎁 Amigo secreto em família">
+<meta property="og:description" content="Seu convite é uma surpresa. Abra o link pessoalmente para descobrir.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex,nofollow">
+<title>Amigo secreto em família</title>
+<style>
+:root{color-scheme:light;--green:#183e34;--deep:#102a24;--cream:#faf7ef;--gold:#cda65f;--red:#a1373e;--muted:#66746d;--line:#e2dfd4;--white:#fffef9}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--deep);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,a.action{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.primary{color:#fff;background:var(--green)}.secondary{background:#f1eee5;color:var(--green);border:1px solid var(--line)}.danger{color:var(--red);background:#fbebeb}.wa{color:#fff;background:#1f7448}.hero{position:relative;overflow:hidden;background:var(--green);color:var(--white);text-align:center;padding:42px 20px 62px;border-bottom:5px solid var(--gold)}.hero::before,.hero::after{content:"✦";position:absolute;color:#d5b16c55;font-size:160px;line-height:1;top:0}.hero::before{left:-35px}.hero::after{right:-28px;top:38px}.eyebrow{letter-spacing:.22em;font-size:.73rem;text-transform:uppercase;font-weight:800;color:#eccf93}.hero h1{font:700 clamp(2rem,6vw,3.6rem)/1.05 Georgia,serif;margin:10px 0 8px}.hero p{margin:0;color:#e6e8df}.wrap{max-width:760px;margin:-28px auto 0;padding:0 16px 28px;position:relative}.card{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:24px;margin:0 0 15px;box-shadow:0 8px 25px #173b3010}.step{display:flex;align-items:center;gap:11px;margin-bottom:4px}.badge{display:grid;place-items:center;background:#e8eee7;color:var(--green);border-radius:50%;width:33px;height:33px;font-size:.85rem;font-weight:800;flex:none}h2{font:700 1.45rem/1.25 Georgia,serif;margin:0}p{margin:8px 0 16px}.hint,small{font-size:.88rem;color:var(--muted)}label{display:block;font-weight:650;font-size:.9rem}input,select{width:100%;border:1px solid #d4d8cc;border-radius:9px;background:white;padding:10px 12px;color:var(--deep);min-height:45px}input::placeholder{color:#848d85}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}.row input{min-width:0}.row button{padding:10px 13px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}.count{margin-left:auto;font-size:.88rem;color:var(--muted)}.rule{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}.rule span{min-width:0}.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:500}.check input{width:20px;min-height:20px;accent-color:var(--green)}.notice{background:#f5eddd;border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:.88rem;margin:14px 0}.status{color:var(--red);font-weight:600;white-space:pre-line}.status:empty{display:none}.full{width:100%}.result-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0}.result-row strong{overflow-wrap:anywhere;max-width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap}.result-row button,.result-row a{font-size:.86rem;padding:9px 12px}.result-row small{display:block}.success{color:#286444;font-weight:750}.invite{text-align:center;padding:35px 24px}.gift{font-size:72px;line-height:1.3;margin:5px 0 15px}.reveal-name{font:700 clamp(2rem,7vw,3.4rem)/1.2 Georgia,serif;color:var(--red);overflow-wrap:anywhere;margin:15px 0}.event{padding:12px;background:#f4f0e6;border-radius:10px;margin:18px 0}.footer{text-align:center;font-size:.8rem;color:var(--muted);margin:22px 0} [hidden]{display:none!important}
+@media(max-width:520px){.hero{padding:32px 16px 50px}.card{padding:18px}.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr auto}.row label:first-child{grid-column:1/-1}.row label:nth-child(2){grid-column:1}.row button{grid-column:2}.actions{width:100%}.actions>*{flex:1}.count{margin-left:0}.invite{padding:25px 18px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="eyebrow">✦ Celebre juntos ✦</div><h1>Amigo secreto</h1><p>Uma surpresa para cada pessoa. Um Natal para lembrar.</p></header>
+<main class="wrap">
+<div id="admin" hidden>
+<section class="card" id="setup">
+<div class="step"><span class="badge">01</span><h2>Vamos celebrar!</h2></div><p class="hint">Defina os detalhes da confraternização.</p>
+<div class="grid"><label>Data da confraternização<input type="date" id="date"></label><label>Valor do presente (R$)<input type="number" id="amount" min="0" max="999999" step=".01" placeholder="Ex.: 100,00" inputmode="decimal"></label></div>
+</section>
+<section class="card" id="peopleSection"><div class="step"><span class="badge">02</span><h2>Quem vai participar?</h2></div><p class="hint">Inclua seu próprio nome! O WhatsApp é opcional. Use DDD; se for de fora do Brasil, inclua o código do país com +.</p>
+<div id="people"></div><div class="toolbar"><button class="secondary" id="addPerson">+ Adicionar participante</button><span class="count" id="count"></span></div>
+</section>
+<section class="card" id="rulesSection"><div class="step"><span class="badge">03</span><h2>Combinações a evitar</h2></div><p class="hint">Opcional: impeça que uma pessoa tire outra, por exemplo, casais. Se marcar os dois sentidos, a restrição vale para ambos.</p>
+<div class="grid"><label>Quem não pode tirar<select id="from"></select></label><label>Quem não pode ser tirado<select id="to"></select></label></div>
+<label class="check"><input type="checkbox" id="both" checked> Impedir também no sentido inverso</label>
+<button class="secondary" id="addRule" style="margin:10px 0">+ Adicionar restrição</button><div id="rules"></div><div class="status" id="ruleStatus" role="status"></div>
+</section>
+<section class="card" id="drawSection"><div class="step"><span class="badge">04</span><h2>Hora do sorteio</h2></div><p class="hint">Os resultados não serão exibidos aqui. Cada pessoa terá um link criptografado próprio.</p><div class="notice">🔒 Tudo é processado no seu navegador. Qualquer pessoa com acesso a um link individual poderá abrir aquele resultado. Encaminhe cada link somente ao participante correspondente.</div>
+<div class="status" id="error" role="alert"></div><button class="primary full" id="draw">🎁 Realizar sorteio</button></section>
+<section class="card" id="results" hidden><div class="step"><span class="badge">✓</span><h2>Sorteio concluído!</h2></div><p class="success" id="success"></p><p class="hint">Envie o link correto a cada participante. Você verá apenas os nomes dos participantes, nunca quem eles tiraram.</p><div id="resultRows"></div><div class="notice">Guarde esta aba até terminar os envios. Os links ficam disponíveis nesta sessão do navegador; fechar a aba pode apagá-los. Links já enviados continuam válidos mesmo após um novo sorteio.</div><div class="toolbar"><button class="secondary" id="redraw">Realizar novo sorteio</button><button class="danger" id="edit">Editar participantes</button></div><div class="status" id="resultStatus" role="status"></div></section>
+</div>
+<section class="card invite" id="invite" hidden><div class="gift">🎁</div><h2 id="inviteTitle">Seu presente secreto chegou!</h2><p id="inviteIntro">Prepare-se para descobrir quem você tirou.</p><div class="notice" id="inviteNotice">Abra em um lugar reservado. Qualquer pessoa com este link pode revelar o resultado.</div><button class="primary full" id="reveal">Revelar meu amigo secreto</button><div id="revealed" hidden><p>Você tirou...</p><div class="reveal-name" id="name"></div><div id="event" class="event" hidden></div><p>Agora é hora de escolher um presente com carinho. Não conte para ninguém! 🤫</p><button class="secondary" id="hide">Ocultar resultado</button></div><p class="status" id="inviteError" role="alert"></p></section>
+<footer class="footer">Feito para reunir quem importa. ✦ Sem cadastro, sem instalação.</footer>
+</main>
+<script>
+"use strict";
+const enc=new TextEncoder(),dec=new TextDecoder();
+function randomInt(n){if(!Number.isSafeInteger(n)||n<1||n>4294967296)throw Error("Limite inválido");let x;const max=Math.floor(4294967296/n)*n;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=max);return x%n}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=randomInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function match(ids,rules){
+ const blocked=new Set(rules.map(r=>r.join(":"))), owner=new Map();
+ const options=new Map(ids.map(a=>[a,shuffle(ids.filter(b=>a!==b&&!blocked.has(a+":"+b)))]));
+ function visit(a,seen){for(const b of options.get(a)){if(seen.has(b))continue;seen.add(b);if(!owner.has(b)||visit(owner.get(b),seen)){owner.set(b,a);return true}}return false}
+ for(const a of shuffle(ids))if(!visit(a,new Set()))throw Error("Não existe sorteio possível com estas restrições. Remova uma ou mais restrições e tente novamente.");
+ return new Map([...owner].map(([b,a])=>[a,b]));
+}
+function b64(a){return btoa(String.fromCharCode(...new Uint8Array(a))).replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"")}
+function un64(s){return Uint8Array.from(atob(s.replaceAll("-","+").replaceAll("_","/")),c=>c.charCodeAt(0))}
+async function seal(payload){
+ const keyBytes=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await crypto.subtle.importKey("raw",keyBytes,"AES-GCM",false,["encrypt"]);
+ const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(payload)));
+ return ["v1",b64(keyBytes),b64(iv),b64(cipher)].join(".");
+}
+async function unseal(token){
+ const parts=token.split(".");if(parts.length!==4||parts[0]!=="v1"||parts.slice(1).some(x=>!/^[A-Za-z0-9_-]+$/.test(x)))throw Error("Link inválido");
+ const raw=un64(parts[1]),iv=un64(parts[2]);if(raw.length!==32||iv.length!==12)throw Error("Link inválido");
+ const key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+ const obj=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv},key,un64(parts[3]))));
+ if(!obj||typeof obj.giver!=="string"||typeof obj.receiver!=="string")throw Error("Link inválido");return obj;
+}
+function phoneNumber(value){let digits=value.replace(/\D/g,"");if(!digits)return "";if(value.trim().startsWith("+"))return digits;if(digits.length===10||digits.length===11)digits="55"+digits;return digits}
+function whatsappURL(person,link,date,amount){
+ const msg="Olá, "+person.name+"! 🎄 Você está participando do nosso amigo secreto!"+(date?"\n📅 Data: "+formatDate(date):"")+(amount!==""?"\n🎁 Valor do presente: "+formatMoney(amount):"")+"\n\nSeu link pessoal e secreto está aqui:\n"+link+"\n\nAbra somente você para descobrir quem tirou. Não compartilhe este link! 🤫";
+ return "https://wa.me/"+phoneNumber(person.phone)+"?text="+encodeURIComponent(msg);
+}
+function formatDate(s){return s.split("-").reverse().join("/")}
+function formatMoney(s){return Number(s).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+// END CORE: interface below.
+const $=id=>document.getElementById(id),storageKey="amigo-secreto-familia-v1";
+const elem=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,cls,fn)=>{const e=elem("button",text,cls);e.type="button";e.onclick=fn;return e};
+let state={people:[],rules:[],date:"",amount:"",links:[]},busy=false;
+function save(){try{sessionStorage.setItem(storageKey,JSON.stringify(state))}catch{}}
+function restore(){try{const x=JSON.parse(sessionStorage.getItem(storageKey));if(x&&Array.isArray(x.people)&&Array.isArray(x.rules)&&Array.isArray(x.links))state=x}catch{}}
+function newPerson(){return {id:crypto.randomUUID(),name:"",phone:""}}
+function title(p){return p.name.trim()||"Participante "+(state.people.indexOf(p)+1)}
+function renderPeople(){
+ $("people").replaceChildren();state.people.forEach((p,i)=>{
+ const row=elem("div",undefined,"row"),label=elem("label","Nome "+(i+1)),name=elem("input"),phoneLabel=elem("label","WhatsApp (opcional)"),phone=elem("input");
+ name.placeholder="Nome do participante";name.maxLength=80;name.value=p.name;name.oninput=()=>{p.name=name.value;renderRules();save()};
+ phone.type="tel";phone.placeholder="(11) 99999-9999";phone.maxLength=25;phone.value=p.phone;phone.oninput=()=>{p.phone=phone.value;save()};
+ label.append(name);phoneLabel.append(phone);
+ const remove=btn("✕","danger",()=>{state.people=state.people.filter(x=>x.id!==p.id);state.rules=state.rules.filter(r=>!r.includes(p.id));renderPeople();renderRules();save()});remove.setAttribute("aria-label","Remover participante "+(i+1));row.append(label,phoneLabel,remove);$("people").append(row)
+ });$("count").textContent=state.people.length+" participante(s)";
+}
+function renderRules(){
+ for(const id of ["from","to"]){const select=$(id),prior=select.value;select.replaceChildren();const empty=elem("option","Selecione");empty.value="";select.append(empty);for(const p of state.people){const opt=elem("option",title(p));opt.value=p.id;select.append(opt)}select.value=prior}
+ $("rules").replaceChildren();for(const r of state.rules){const a=state.people.find(p=>p.id===r[0]),b=state.people.find(p=>p.id===r[1]);if(!a||!b)continue;const row=elem("div",undefined,"rule");row.append(elem("span",title(a)+" não pode tirar "+title(b)),btn("Remover","secondary",()=>{state.rules=state.rules.filter(x=>x!==r);renderRules();save()}));$("rules").append(row)}
+}
+function validate(){
+ if(state.people.length<2)throw Error("Adicione pelo menos 2 participantes.");
+ if(state.people.some(p=>!p.name.trim()))throw Error("Preencha todos os nomes ou remova as linhas vazias.");
+ if(new Set(state.people.map(p=>p.name.trim().normalize("NFC").toLocaleLowerCase("pt-BR"))).size!==state.people.length)throw Error("Use nomes diferentes para identificar cada participante.");
+ if(state.people.some(p=>p.phone.trim()&&!/^\d{8,15}$/.test(phoneNumber(p.phone))))throw Error("Confira os números de WhatsApp ou deixe-os em branco.");
+ if(state.amount!==""&&(!Number.isFinite(Number(state.amount))||Number(state.amount)<0||Number(state.amount)>999999))throw Error("Informe um valor de presente válido.");
+}
+function mode(results){for(const id of ["setup","peopleSection","rulesSection","drawSection"])$(id).hidden=results;$("results").hidden=!results;if(results)renderResults()}
+async function performDraw(){
+ if(busy)return;busy=true;$("draw").disabled=true;$("redraw").disabled=true;$("edit").disabled=true;$("error").textContent="";$("resultStatus").textContent="";
+ try{if(!crypto.subtle)throw Error("Abra o aplicativo em um endereço HTTPS seguro.");validate();
+ const assignment=match(state.people.map(p=>p.id),state.rules),base=location.origin+location.pathname;
+ const data=await Promise.all(state.people.map(async p=>({id:p.id,url:base+"#revelar="+await seal({giver:p.name.trim(),receiver:state.people.find(x=>x.id===assignment.get(p.id)).name.trim(),date:state.date,amount:state.amount})})));
+ state.links=data;save();mode(true);window.scrollTo(0,0);
+ }catch(e){$(state.links.length?"resultStatus":"error").textContent=e.message}
+ finally{busy=false;$("draw").disabled=false;$("redraw").disabled=false;$("edit").disabled=false}
+}
+async function copyLink(url,button){try{await navigator.clipboard.writeText(url);button.textContent="✓ Copiado";setTimeout(()=>button.textContent="Copiar link",1800)}catch{const box=elem("textarea");box.value=url;box.setAttribute("aria-label","Link individual");button.parentElement.append(box);box.focus();box.select();try{if(document.execCommand("copy")){box.remove();button.textContent="✓ Copiado"}}catch{}}}
+function renderResults(){
+ $("success").textContent=state.links.length+" links individuais criados."; $("resultRows").replaceChildren();
+ for(const link of state.links){const p=state.people.find(x=>x.id===link.id);if(!p)continue;const row=elem("div",undefined,"result-row"),info=elem("div"),actions=elem("div",undefined,"actions");
+ info.append(elem("strong",p.name.trim()),elem("small",p.phone?"WhatsApp cadastrado":"WhatsApp sem número"));
+ const copy=btn("Copiar link","secondary",()=>copyLink(link.url,copy)),wa=elem("a","WhatsApp","action wa");wa.href=whatsappURL(p,link.url,state.date,state.amount);wa.target="_blank";wa.rel="noopener noreferrer";wa.setAttribute("aria-label","WhatsApp para "+p.name);
+ actions.append(copy,wa);row.append(info,actions);$("resultRows").append(row)}
+}
+function initAdmin(){
+ $("admin").hidden=false;restore();if(!state.people.length)state.people=[newPerson(),newPerson(),newPerson()];
+ $("date").value=state.date;$("amount").value=state.amount;
+ $("date").oninput=()=>{state.date=$("date").value;save()};$("amount").oninput=()=>{state.amount=$("amount").value;save()};
+ $("addPerson").onclick=()=>{if(state.people.length>=100){$("error").textContent="Limite de 100 participantes.";return}state.people.push(newPerson());renderPeople();renderRules();save()};
+ $("addRule").onclick=()=>{const a=$("from").value,b=$("to").value;$("ruleStatus").textContent="";if(!a||!b||a===b){$("ruleStatus").textContent="Selecione duas pessoas diferentes.";return}for(const r of ($("both").checked?[[a,b],[b,a]]:[[a,b]]))if(!state.rules.some(x=>x[0]===r[0]&&x[1]===r[1]))state.rules.push(r);renderRules();save()};
+ $("draw").onclick=performDraw;
+ $("redraw").onclick=()=>{if(confirm("Fazer um novo sorteio? Os links anteriores continuarão funcionando. Avise todos para ignorarem os antigos e envie os novos."))performDraw()};
+ $("edit").onclick=()=>{if(confirm("Editar o grupo? A lista de links desta sessão será apagada. Links já enviados continuam funcionando.")){state.links=[];save();mode(false)}};
+ renderPeople();renderRules();mode(state.links.length>0);
+}
+function initInvite(){
+ $("invite").hidden=false;
+ $("reveal").onclick=async()=>{const token=location.hash.slice("#revelar=".length);$("reveal").disabled=true;$("inviteError").textContent="";
+ try{const data=await unseal(token);$("inviteTitle").textContent="Olá, "+data.giver+"!";$("name").textContent=data.receiver;
+ const details=[];if(data.date)details.push("📅 "+formatDate(data.date));if(data.amount!=="")details.push("🎁 "+formatMoney(data.amount));$("event").textContent=details.join("  •  ");$("event").hidden=!details.length;
+ $("revealed").hidden=false;$("reveal").hidden=true;$("inviteIntro").hidden=true;$("inviteNotice").hidden=true;
+ }catch{$("inviteError").textContent="Este link está inválido ou incompleto. Peça um novo link ao organizador."}
+ finally{$("reveal").disabled=false}};
+ $("hide").onclick=()=>{$("name").textContent="";$("inviteTitle").textContent="Seu presente secreto chegou!";$("revealed").hidden=true;$("reveal").hidden=false;$("inviteIntro").hidden=false;$("inviteNotice").hidden=false};
+}
+if(location.hash.startsWith("#revelar="))initInvite();else initAdmin();
+window.addEventListener("hashchange",()=>location.reload());
+</script>
+</body>
+</html>
