@@ -25,7 +25,7 @@
 <div class="step"><span class="badge">01</span><h2>Vamos celebrar!</h2></div><p class="hint">Defina os detalhes da confraternização.</p>
 <div class="grid"><label>Data da confraternização<input type="date" id="date"></label><label>Valor do presente (R$)<input type="number" id="amount" min="0" max="999999" step=".01" placeholder="Ex.: 100,00" inputmode="decimal"></label></div>
 </section>
-<section class="card" id="peopleSection"><div class="step"><span class="badge">02</span><h2>Quem vai participar?</h2></div><p class="hint">Inclua seu próprio nome! O WhatsApp é opcional. Use DDD; se for de fora do Brasil, inclua o código do país com +.</p>
+<section class="card" id="peopleSection"><div class="step"><span class="badge">02</span><h2>Quem vai participar?</h2></div><p class="hint">Inclua seu próprio nome! O WhatsApp de cada pessoa é obrigatório para o envio automático. Use DDD; se for de fora do Brasil, inclua o código do país com +.</p>
 <details class="paste-box" id="pasteBox"><summary>📋 Colar lista do WhatsApp</summary><p class="hint">Copie a lista da conversa e cole aqui, com um participante por linha. Aceita nome e telefone juntos ou em linhas separadas. Nomes sem telefone também entram para completar depois.</p><label for="pastePeople">Lista de participantes</label><textarea id="pastePeople" placeholder="Maria - (11) 9XXXX-XXXX&#10;João - +55 11 9XXXX-XXXX&#10;Ana" maxlength="30000"></textarea><button type="button" class="secondary" id="importPeople">Importar lista</button><p id="importFeedback" class="paste-feedback" role="status" aria-live="polite"></p></details>
 <div id="people"></div><div class="toolbar"><button class="secondary" id="addPerson">+ Adicionar participante</button><span class="count" id="count"></span></div>
 </section>
@@ -34,9 +34,9 @@
 <label class="check"><input type="checkbox" id="both" checked> Impedir também no sentido inverso</label>
 <button class="secondary" id="addRule" style="margin:10px 0">+ Adicionar restrição</button><div id="rules"></div><div class="status" id="ruleStatus" role="status"></div>
 </section>
-<section class="card" id="drawSection"><div class="step"><span class="badge">04</span><h2>Hora do sorteio</h2></div><p class="hint">Os resultados não serão exibidos aqui. Cada pessoa terá um link criptografado próprio.</p><div class="notice">🔒 Tudo é processado no seu navegador. Qualquer pessoa com acesso a um link individual poderá abrir aquele resultado. Encaminhe cada link somente ao participante correspondente.</div>
-<div class="status" id="error" role="alert"></div><button class="primary full" id="draw">🎁 Realizar sorteio</button></section>
-<section class="card" id="results" hidden><div class="step"><span class="badge">✓</span><h2>Sorteio concluído!</h2></div><p class="success" id="success"></p><p class="hint">Envie o link correto a cada participante. Você verá apenas os nomes dos participantes, nunca quem eles tiraram.</p><div id="resultRows"></div><div class="notice">Guarde esta aba até terminar os envios. Os links ficam disponíveis nesta sessão do navegador; fechar a aba pode apagá-los. Links já enviados continuam válidos mesmo após um novo sorteio.</div><div class="toolbar"><button class="secondary" id="redraw">Realizar novo sorteio</button><button class="danger" id="edit">Editar participantes</button></div><div class="status" id="resultStatus" role="status"></div></section>
+<section class="card" id="drawSection"><div class="step"><span class="badge">04</span><h2>Hora do sorteio</h2></div><p class="hint">O sorteio acontece no servidor. O robô envia os links diretamente por WhatsApp.</p><div class="notice">🔒 O organizador acompanha apenas os envios. Os resultados e links individuais nunca aparecem neste painel.</div>
+<label>Código do organizador<input id="accessKey" type="password" autocomplete="off" placeholder="Código enviado pelo responsável"></label><div class="status" id="error" role="alert"></div><button class="primary full" id="draw">🎁 Sortear e enviar para todos</button></section>
+<section class="card" id="results" hidden><div class="step"><span class="badge">✓</span><h2>Sorteio concluído!</h2></div><p class="success" id="success"></p><p class="hint">Os links foram gerados somente no servidor. Acompanhe abaixo o estado dos envios.</p><div id="resultRows"></div><div class="notice">Os resultados são privados. Aguarde até todos os envios terminarem. Se houver falhas, reenvie o mesmo resultado.</div><div class="toolbar"><button class="secondary" id="redraw">Reenviar pendências e falhas</button><button class="danger" id="edit">Preparar outro sorteio</button></div><div class="status" id="resultStatus" role="status"></div></section>
 </div>
 <section class="card invite" id="invite" hidden><div class="gift">🎁</div><h2 id="inviteTitle">Seu presente secreto chegou!</h2><p id="inviteIntro">Prepare-se para descobrir quem você tirou.</p><div class="notice" id="inviteNotice">Abra em um lugar reservado. Qualquer pessoa com este link pode revelar o resultado.</div><button class="primary full" id="reveal">Revelar meu amigo secreto</button><div id="revealed" hidden><p>Você tirou...</p><div class="reveal-name" id="name"></div><div id="event" class="event" hidden></div><p>Agora é hora de escolher um presente com carinho. Não conte para ninguém! 🤫</p><button class="secondary" id="hide">Ocultar resultado</button></div><p class="status" id="inviteError" role="alert"></p></section>
 <footer class="footer">Feito para reunir quem importa. ✦ Sem cadastro, sem instalação.</footer>
@@ -119,17 +119,17 @@ function mergePastedPeople(existing,parsed,max=100){
  return {people,added,updated,skipped};
 }
 // END CORE: interface below.
-const $=id=>document.getElementById(id),storageKey="amigo-secreto-familia-v1";
+const $=id=>document.getElementById(id),storageKey="amigo-secreto-seguro-v2";
 const elem=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const btn=(text,cls,fn)=>{const e=elem("button",text,cls);e.type="button";e.onclick=fn;return e};
-let state={people:[],rules:[],date:"",amount:"",links:[]},busy=false;
+let state={people:[],rules:[],date:"",amount:"",job:null,requestId:null},busy=false;let pollTimer;const API="https://whatsapp-agenda-bot-production-dbe1.up.railway.app";
 function save(){try{sessionStorage.setItem(storageKey,JSON.stringify(state))}catch{}}
-function restore(){try{const x=JSON.parse(sessionStorage.getItem(storageKey));if(x&&Array.isArray(x.people)&&Array.isArray(x.rules)&&Array.isArray(x.links))state=x}catch{}}
+function restore(){try{const x=JSON.parse(sessionStorage.getItem(storageKey));if(x&&Array.isArray(x.people)&&Array.isArray(x.rules)&&("job" in x))state=x}catch{}}
 function newPerson(){return {id:crypto.randomUUID(),name:"",phone:""}}
 function title(p){return p.name.trim()||"Participante "+(state.people.indexOf(p)+1)}
 function renderPeople(){
  $("people").replaceChildren();state.people.forEach((p,i)=>{
- const row=elem("div",undefined,"row"),label=elem("label","Nome "+(i+1)),name=elem("input"),phoneLabel=elem("label","WhatsApp (opcional)"),phone=elem("input");
+ const row=elem("div",undefined,"row"),label=elem("label","Nome "+(i+1)),name=elem("input"),phoneLabel=elem("label","WhatsApp"),phone=elem("input");
  name.placeholder="Nome do participante";name.maxLength=80;name.value=p.name;name.oninput=()=>{p.name=name.value;renderRules();save()};
  phone.type="tel";phone.placeholder="(11) 99999-9999";phone.maxLength=25;phone.value=p.phone;phone.oninput=()=>{p.phone=phone.value;save()};
  label.append(name);phoneLabel.append(phone);
@@ -144,29 +144,20 @@ function validate(){
  if(state.people.length<2)throw Error("Adicione pelo menos 2 participantes.");
  if(state.people.some(p=>!p.name.trim()))throw Error("Preencha todos os nomes ou remova as linhas vazias.");
  if(new Set(state.people.map(p=>p.name.trim().normalize("NFC").toLocaleLowerCase("pt-BR"))).size!==state.people.length)throw Error("Use nomes diferentes para identificar cada participante.");
- if(state.people.some(p=>p.phone.trim()&&!/^\d{8,15}$/.test(phoneNumber(p.phone))))throw Error("Confira os números de WhatsApp ou deixe-os em branco.");
+ if(state.people.some(p=>!/^\d{10,15}$/.test(phoneNumber(p.phone))))throw Error("Preencha os números de WhatsApp de todos os participantes.");if(new Set(state.people.map(p=>phoneNumber(p.phone))).size!==state.people.length)throw Error("Cada participante deve ter um telefone exclusivo.");
  if(state.amount!==""&&(!Number.isFinite(Number(state.amount))||Number(state.amount)<0||Number(state.amount)>999999))throw Error("Informe um valor de presente válido.");
 }
 function mode(results){for(const id of ["setup","peopleSection","rulesSection","drawSection"])$(id).hidden=results;$("results").hidden=!results;if(results)renderResults()}
-async function performDraw(){
- if(busy)return;busy=true;$("draw").disabled=true;$("redraw").disabled=true;$("edit").disabled=true;$("error").textContent="";$("resultStatus").textContent="";
- try{if(!crypto.subtle)throw Error("Abra o aplicativo em um endereço HTTPS seguro.");validate();
- const assignment=match(state.people.map(p=>p.id),state.rules),base=location.origin+location.pathname;
- const data=await Promise.all(state.people.map(async p=>({id:p.id,url:base+"#revelar="+await seal({giver:p.name.trim(),receiver:state.people.find(x=>x.id===assignment.get(p.id)).name.trim(),date:state.date,amount:state.amount})})));
- state.links=data;save();mode(true);window.scrollTo(0,0);
- }catch(e){$(state.links.length?"resultStatus":"error").textContent=e.message}
- finally{busy=false;$("draw").disabled=false;$("redraw").disabled=false;$("edit").disabled=false}
-}
-async function copyLink(url,button){try{await navigator.clipboard.writeText(url);button.textContent="✓ Copiado";setTimeout(()=>button.textContent="Copiar link",1800)}catch{const box=elem("textarea");box.value=url;box.setAttribute("aria-label","Link individual");button.parentElement.append(box);box.focus();box.select();try{if(document.execCommand("copy")){box.remove();button.textContent="✓ Copiado"}}catch{}}}
-function renderResults(){
- $("success").textContent=state.links.length+" links individuais criados."; $("resultRows").replaceChildren();
- for(const link of state.links){const p=state.people.find(x=>x.id===link.id);if(!p)continue;const row=elem("div",undefined,"result-row"),info=elem("div"),actions=elem("div",undefined,"actions");
- info.append(elem("strong",p.name.trim()),elem("small",p.phone?"WhatsApp cadastrado":"WhatsApp sem número"));
- const copy=btn("Copiar link","secondary",()=>copyLink(link.url,copy)),wa=elem("a","WhatsApp","action wa");wa.href=whatsappURL(p,link.url,state.date,state.amount);wa.target="_blank";wa.rel="noopener noreferrer";wa.setAttribute("aria-label","WhatsApp para "+p.name);
- actions.append(copy,wa);row.append(info,actions);$("resultRows").append(row)}
-}
+async function api(path,body){const key=$("accessKey").value.trim();if(!key)throw Error("Informe o código do organizador.");sessionStorage.setItem("amigo-admin-key",key);const response=await fetch(API+path,{method:body===undefined?"GET":"POST",headers:{"Authorization":"Bearer "+key,"Content-Type":"application/json"},...(body===undefined?{}:{body:JSON.stringify(body)})});const data=await response.json();if(!response.ok)throw Error(data.error||"Serviço indisponível.");return data}
+async function performDraw(){if(busy)return;busy=true;$("draw").disabled=true;$("error").textContent="";
+try{validate();const health=await api("/api/health");if(!health.ready)throw Error("O WhatsApp do robô não está conectado ao número autorizado. Peça ao responsável para conectar.");if(!state.requestId){state.requestId=crypto.randomUUID();save()}if(!confirm("Enviar os convites automaticamente para "+state.people.length+" participantes? Confira os telefones antes de continuar."))return;
+state.job=await api("/api/draw",{people:state.people,rules:state.rules,date:state.date,amount:state.amount,requestId:state.requestId});save();mode(true);window.scrollTo(0,0);schedulePoll();
+}catch(e){$("error").textContent=e.message}finally{busy=false;$("draw").disabled=false}}
+const labels={pendente:"⏳ Aguardando",enviando:"⏳ Enviando",enviado:"✅ Enviado",falhou:"❌ Falha",incerto:"⚠️ Envio não confirmado"};
+function renderResults(){if(!state.job)return;const rows=state.job.people;$("success").textContent=rows.filter(p=>p.status==="enviado").length+" de "+rows.length+" enviados.";$("resultRows").replaceChildren();for(const p of rows){const row=elem("div",undefined,"result-row");row.append(elem("strong",p.name),elem("span",labels[p.status]||"Aguardando"));$("resultRows").append(row)}const active=rows.some(p=>p.status==="enviando");$("redraw").disabled=active||!rows.some(p=>["pendente","falhou","incerto"].includes(p.status));$("edit").disabled=active;}
+function schedulePoll(){clearTimeout(pollTimer);if(!state.job)return;pollTimer=setTimeout(async()=>{try{state.job=await api("/api/job/"+state.job.id);save();renderResults();$("resultStatus").textContent="";}catch(e){$("resultStatus").textContent=e.message}if(state.job.people.some(p=>["pendente","enviando"].includes(p.status)))schedulePoll()},2200)}
 function initAdmin(){
- $("admin").hidden=false;restore();if(!state.people.length)state.people=[newPerson(),newPerson(),newPerson()];
+ $("admin").hidden=false;restore();const fragment=location.hash.startsWith("#organizar=")?location.hash.slice(11):"";$("accessKey").value=fragment||sessionStorage.getItem("amigo-admin-key")||"";if(fragment){sessionStorage.setItem("amigo-admin-key",fragment);history.replaceState(null,"",location.pathname+location.search)}if(!state.people.length)state.people=[newPerson(),newPerson(),newPerson()];
  $("date").value=state.date;$("amount").value=state.amount;
  $("date").oninput=()=>{state.date=$("date").value;save()};$("amount").oninput=()=>{state.amount=$("amount").value;save()};
  $("importPeople").onclick=()=>{
@@ -183,9 +174,9 @@ function initAdmin(){
  $("addPerson").onclick=()=>{if(state.people.length>=100){$("error").textContent="Limite de 100 participantes.";return}state.people.push(newPerson());renderPeople();renderRules();save()};
  $("addRule").onclick=()=>{const a=$("from").value,b=$("to").value;$("ruleStatus").textContent="";if(!a||!b||a===b){$("ruleStatus").textContent="Selecione duas pessoas diferentes.";return}for(const r of ($("both").checked?[[a,b],[b,a]]:[[a,b]]))if(!state.rules.some(x=>x[0]===r[0]&&x[1]===r[1]))state.rules.push(r);renderRules();save()};
  $("draw").onclick=performDraw;
- $("redraw").onclick=()=>{if(confirm("Fazer um novo sorteio? Os links anteriores continuarão funcionando. Avise todos para ignorarem os antigos e envie os novos."))performDraw()};
- $("edit").onclick=()=>{if(confirm("Editar o grupo? A lista de links desta sessão será apagada. Links já enviados continuam funcionando.")){state.links=[];save();mode(false)}};
- renderPeople();renderRules();mode(state.links.length>0);
+ $("redraw").onclick=async()=>{if(!state.job||!confirm("Reenviar somente os convites pendentes, com falha ou envio não confirmado?"))return;try{state.job=await api("/api/job/"+state.job.id+"/retry",{});save();renderResults();schedulePoll()}catch(e){$("resultStatus").textContent=e.message}};
+ $("edit").onclick=()=>{if(confirm("Preparar um novo sorteio? Os convites anteriores continuam válidos.")){clearTimeout(pollTimer);state.job=null;state.requestId=null;save();mode(false)}};
+ renderPeople();renderRules();mode(!!state.job);if(state.job)schedulePoll();
 }
 function initInvite(){
  $("invite").hidden=false;
