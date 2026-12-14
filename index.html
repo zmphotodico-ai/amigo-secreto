@@ -14,6 +14,7 @@
 :root{color-scheme:light;--green:#183e34;--deep:#102a24;--cream:#faf7ef;--gold:#cda65f;--red:#a1373e;--muted:#66746d;--line:#e2dfd4;--white:#fffef9}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--deep);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,a.action{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}.primary{color:#fff;background:var(--green)}.secondary{background:#f1eee5;color:var(--green);border:1px solid var(--line)}.danger{color:var(--red);background:#fbebeb}.wa{color:#fff;background:#1f7448}.hero{position:relative;overflow:hidden;background:var(--green);color:var(--white);text-align:center;padding:42px 20px 62px;border-bottom:5px solid var(--gold)}.hero::before,.hero::after{content:"✦";position:absolute;color:#d5b16c55;font-size:160px;line-height:1;top:0}.hero::before{left:-35px}.hero::after{right:-28px;top:38px}.eyebrow{letter-spacing:.22em;font-size:.73rem;text-transform:uppercase;font-weight:800;color:#eccf93}.hero h1{font:700 clamp(2rem,6vw,3.6rem)/1.05 Georgia,serif;margin:10px 0 8px}.hero p{margin:0;color:#e6e8df}.wrap{max-width:760px;margin:-28px auto 0;padding:0 16px 28px;position:relative}.card{background:var(--white);border:1px solid var(--line);border-radius:19px;padding:24px;margin:0 0 15px;box-shadow:0 8px 25px #173b3010}.step{display:flex;align-items:center;gap:11px;margin-bottom:4px}.badge{display:grid;place-items:center;background:#e8eee7;color:var(--green);border-radius:50%;width:33px;height:33px;font-size:.85rem;font-weight:800;flex:none}h2{font:700 1.45rem/1.25 Georgia,serif;margin:0}p{margin:8px 0 16px}.hint,small{font-size:.88rem;color:var(--muted)}label{display:block;font-weight:650;font-size:.9rem}input,select{width:100%;border:1px solid #d4d8cc;border-radius:9px;background:white;padding:10px 12px;color:var(--deep);min-height:45px}input::placeholder{color:#848d85}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}.row input{min-width:0}.row button{padding:10px 13px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}.count{margin-left:auto;font-size:.88rem;color:var(--muted)}.rule{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}.rule span{min-width:0}.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:500}.check input{width:20px;min-height:20px;accent-color:var(--green)}.notice{background:#f5eddd;border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:.88rem;margin:14px 0}.status{color:var(--red);font-weight:600;white-space:pre-line}.status:empty{display:none}.full{width:100%}.result-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 0}.result-row strong{overflow-wrap:anywhere;max-width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap}.result-row button,.result-row a{font-size:.86rem;padding:9px 12px}.result-row small{display:block}.success{color:#286444;font-weight:750}.invite{text-align:center;padding:35px 24px}.gift{font-size:72px;line-height:1.3;margin:5px 0 15px}.reveal-name{font:700 clamp(2rem,7vw,3.4rem)/1.2 Georgia,serif;color:var(--red);overflow-wrap:anywhere;margin:15px 0}.event{padding:12px;background:#f4f0e6;border-radius:10px;margin:18px 0}.footer{text-align:center;font-size:.8rem;color:var(--muted);margin:22px 0} [hidden]{display:none!important}
 @media(max-width:520px){.hero{padding:32px 16px 50px}.card{padding:18px}.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr auto}.row label:first-child{grid-column:1/-1}.row label:nth-child(2){grid-column:1}.row button{grid-column:2}.actions{width:100%}.actions>*{flex:1}.count{margin-left:0}.invite{padding:25px 18px}}
+.paste-box{background:#f6f5ef;border:1px solid var(--line);padding:15px;border-radius:12px;margin:14px 0 18px}.paste-box summary{cursor:pointer;color:var(--green);font-weight:750}.paste-box textarea{font:inherit;width:100%;min-height:110px;resize:vertical;border:1px solid #d4d8cc;border-radius:9px;background:white;padding:10px 12px;margin:8px 0;color:var(--deep)}.paste-box textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.paste-feedback{white-space:pre-line;font-size:.88rem;color:var(--deep);overflow-wrap:anywhere}.paste-feedback:empty{display:none}
 </style>
 </head>
 <body>
@@ -25,6 +26,7 @@
 <div class="grid"><label>Data da confraternização<input type="date" id="date"></label><label>Valor do presente (R$)<input type="number" id="amount" min="0" max="999999" step=".01" placeholder="Ex.: 100,00" inputmode="decimal"></label></div>
 </section>
 <section class="card" id="peopleSection"><div class="step"><span class="badge">02</span><h2>Quem vai participar?</h2></div><p class="hint">Inclua seu próprio nome! O WhatsApp é opcional. Use DDD; se for de fora do Brasil, inclua o código do país com +.</p>
+<details class="paste-box" id="pasteBox"><summary>📋 Colar lista do WhatsApp</summary><p class="hint">Copie a lista da conversa e cole aqui, com um participante por linha. Aceita nome e telefone juntos ou em linhas separadas. Nomes sem telefone também entram para completar depois.</p><label for="pastePeople">Lista de participantes</label><textarea id="pastePeople" placeholder="Maria - (11) 9XXXX-XXXX&#10;João - +55 11 9XXXX-XXXX&#10;Ana" maxlength="30000"></textarea><button type="button" class="secondary" id="importPeople">Importar lista</button><p id="importFeedback" class="paste-feedback" role="status" aria-live="polite"></p></details>
 <div id="people"></div><div class="toolbar"><button class="secondary" id="addPerson">+ Adicionar participante</button><span class="count" id="count"></span></div>
 </section>
 <section class="card" id="rulesSection"><div class="step"><span class="badge">03</span><h2>Combinações a evitar</h2></div><p class="hint">Opcional: impeça que uma pessoa tire outra, por exemplo, casais. Se marcar os dois sentidos, a restrição vale para ambos.</p>
@@ -72,6 +74,50 @@ function whatsappURL(person,link,date,amount){
 }
 function formatDate(s){return s.split("-").reverse().join("/")}
 function formatMoney(s){return Number(s).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function parsePastedPeople(text){
+ const rows=[],ignored=[];let previous=null;
+ for(const original of String(text).split(/\r?\n/)){
+   let line=original.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"").trim();
+   if(!line)continue;
+   // Remove timestamps and numbering copied from WhatsApp messages or numbered lists.
+   line=line.replace(/^\[[^\]]*(?:\d{1,2}:\d{2})[^\]]*\]\s*[^:]+:\s*/,"").replace(/^\d{1,3}[.)]\s*/,"").replace(/^\d{1,3}\s+[-–—]\s+/,"").replace(/^[•●▪*✓✅\s-]+/u,"").trim();
+   if(!line)continue;
+   if(/^(?:lista(?: de participantes| do amigo secreto)?|participantes|nome(?:\s*[,;|\t]\s*(?:whatsapp|telefone|celular))?|amigo secreto)(?:\s*[:!])?$/iu.test(line))continue;
+   const phonePattern=/\+?[\d(][\d(). \t-]*\d/g;
+   const candidates=[...line.matchAll(phonePattern)].filter(m=>{const digits=m[0].replace(/\D/g,"");return digits.length>=10&&digits.length<=15;});
+   if(candidates.length>1){ignored.push(original.trim());previous=null;continue}
+   const cleanName=s=>s.replace(/^[\s,:;|/–—-]+|[\s,:;|/–—-]+$/g,"").trim();
+   if(candidates.length===1){
+     const m=candidates[0],phone=m[0].trim(),name=cleanName(line.slice(0,m.index)+" "+line.slice(m.index+phone.length));
+     if(name&&/\p{L}/u.test(name)){rows.push({name,phone});previous=null;}
+     else if(previous&&!previous.phone){previous.phone=phone;previous=null;}
+     else {ignored.push(original.trim());previous=null;}
+   }else if(/\p{L}/u.test(line)&&!/\d{5,}/.test(line)){
+     const name=cleanName(line);
+     if(name){previous={name,phone:""};rows.push(previous);}
+   }else{ignored.push(original.trim());previous=null}
+ }
+ return {rows,ignored};
+}
+function mergePastedPeople(existing,parsed,max=100){
+ const people=existing.filter(p=>p.name.trim()||p.phone.trim()).map(p=>({...p})),seenNames=new Map(),seenPhones=new Set(),skipped=[];
+ const norm=s=>s.trim().normalize("NFC").toLocaleLowerCase("pt-BR");
+ for(const p of people){if(p.name.trim())seenNames.set(norm(p.name),p);if(p.phone.trim())seenPhones.add(phoneNumber(p.phone));}
+ let added=0,updated=0;
+ for(const p of parsed.rows){
+   if(p.name.length>80){skipped.push(p.name.slice(0,40)+"…");continue}
+   const name=norm(p.name),phone=phoneNumber(p.phone),prior=seenNames.get(name);
+   if(prior){
+     if(!prior.phone&&phone&&!seenPhones.has(phone)){prior.phone=p.phone;seenPhones.add(phone);updated++;}
+     else skipped.push(p.name);
+     continue;
+   }
+   if(phone&&seenPhones.has(phone)){skipped.push(p.name+" (telefone repetido)");continue}
+   if(people.length>=max){skipped.push(p.name+" (limite de 100)");continue}
+   const item={id:crypto.randomUUID(),name:p.name,phone:p.phone};people.push(item);seenNames.set(name,item);if(phone)seenPhones.add(phone);added++;
+ }
+ return {people,added,updated,skipped};
+}
 // END CORE: interface below.
 const $=id=>document.getElementById(id),storageKey="amigo-secreto-familia-v1";
 const elem=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
@@ -123,6 +169,17 @@ function initAdmin(){
  $("admin").hidden=false;restore();if(!state.people.length)state.people=[newPerson(),newPerson(),newPerson()];
  $("date").value=state.date;$("amount").value=state.amount;
  $("date").oninput=()=>{state.date=$("date").value;save()};$("amount").oninput=()=>{state.amount=$("amount").value;save()};
+ $("importPeople").onclick=()=>{
+ const raw=$("pastePeople").value;if(!raw.trim()){$("importFeedback").textContent="Cole a lista primeiro.";return;}
+ const parsed=parsePastedPeople(raw);if(!parsed.rows.length){$("importFeedback").textContent="Não consegui identificar participantes. Confira a lista e tente novamente.";return;}
+ const imported=mergePastedPeople(state.people,parsed);const ids=new Set(imported.people.map(p=>p.id));state.people=imported.people;state.rules=state.rules.filter(r=>r.every(id=>ids.has(id)));renderPeople();renderRules();save();
+ const missing=state.people.filter(p=>p.name&&!p.phone).length;const parts=[imported.added+" participante(s) adicionado(s)"+(imported.updated?", "+imported.updated+" telefone(s) preenchido(s)":"")+"."];
+ if(missing)parts.push(missing+" participante(s) sem telefone. Complete abaixo.");
+ if(imported.skipped.length)parts.push("Não adicionados (repetidos ou limite): "+imported.skipped.join(", ")+".");
+ if(parsed.ignored.length)parts.push("Linhas não reconhecidas: "+parsed.ignored.join(" | ")+".");
+ parts.push("Confira os nomes e números abaixo antes de sortear.");$("importFeedback").textContent=parts.join("\n");
+ if(!parsed.ignored.length&&!imported.skipped.length)$("pastePeople").value="";
+ };
  $("addPerson").onclick=()=>{if(state.people.length>=100){$("error").textContent="Limite de 100 participantes.";return}state.people.push(newPerson());renderPeople();renderRules();save()};
  $("addRule").onclick=()=>{const a=$("from").value,b=$("to").value;$("ruleStatus").textContent="";if(!a||!b||a===b){$("ruleStatus").textContent="Selecione duas pessoas diferentes.";return}for(const r of ($("both").checked?[[a,b],[b,a]]:[[a,b]]))if(!state.rules.some(x=>x[0]===r[0]&&x[1]===r[1]))state.rules.push(r);renderRules();save()};
  $("draw").onclick=performDraw;
